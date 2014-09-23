@@ -29,7 +29,8 @@ still working with Persistents. The typical worflow is as follows:
     // do a lot of mutations on trans
     // methods named 'void doSomething' are used for such mutating
     Persistent result = trans.asPersistent(); // also O(1), also fast
-    // once .asPersistent was called, you cannot modify transient anymore. If you try doing it,     you'll get an exception
+    // once .asPersistent was called, you cannot modify transient anymore. 
+    // If you try doing it, you'll get an exception
 
 The other possibility (to achieve the same goal) is to use a
 `PersistentStructure.withTransient(modifier)`.
