@@ -1,7 +1,5 @@
 # Efficient Persistent Data Structures
 
-Transient and persistent sets, maps and vectors with utilities
-
 The project is forked from
 [polux/persistent](https://github.com/polux/persistent).
 
