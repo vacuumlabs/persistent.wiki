@@ -61,3 +61,5 @@ Short version: size and speed. Although structure sharing makes the whole thing 
 * Dart2JS write speed: 4
 
 The good part of the story is, that these numbers are not getting worse, as the Map grows - you get such performance even for Maps with tens of megabytes of data stored within them.
+
+Some [advanced topics](https://github.com/vacuumlabs/persistent/wiki/Advanced-topics).
