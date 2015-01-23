@@ -3,11 +3,11 @@
 Persistent data structure can 'unfreeze' into *Transient* structure (TMap, TVec, ..), which is mutable. The purpose of this is to gain some speedup while still working with Persistents. The typical workflow is as follows:
 
     1. TMap trans = pers.asTransient(); 
-    2. do a lot of mutations on trans. 
+    2. do a lot of mutations on trans
     3. Persistent result = trans.asPersistent(); 
 
 There are several notable things here:
-- When working with transients, methods like `assoc` or `delete` are no longer there. Instead of these, use methods such as `doAssoc`, `doDelete`, etc. These methods return void and mutate the structure inplace. 
+- When working with transients, methods like `assoc` or `delete` are no longer there. Instead of these, use `doAssoc`, `doDelete`, etc. These methods return void and mutate the structure inplace. 
 - once `.asPersistent` is called, you cannot modify transient anymore. If you try doing it, you'll get an exception. 
 - conversion Persistent -> Transient and vice-versa is O(1), which means fast, in this case, really fast.
 - everything is safe, i.e. basic contract 'there is no way, how to modify Persistent data structure' still holds
