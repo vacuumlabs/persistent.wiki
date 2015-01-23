@@ -1,3 +1,4 @@
 - memory footprint reduced with a factor of 15 (woohooo)
 - changes in API, most notably PersistentMap -> PMap, PersistentVector -> PVec
-- effective == and != on PMap
+- more effective == and != on PMap
+- deleted several classes, the whole class/interface hierarchy becomes much simpler (although arguably little bit dirtier)
