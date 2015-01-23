@@ -1,0 +1,3 @@
+- memory footprint reduced with a factor of 15 (woohooo)
+- changes in API, most notably PersistentMap -> PMap, PersistentVector -> PVec
+- effective == and != on PMap
