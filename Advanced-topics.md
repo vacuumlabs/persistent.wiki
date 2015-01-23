@@ -1,4 +1,4 @@
-## working with Transients
+## Working with Transients
 
 Persistent data structure can 'unfreeze' into *Transient* structure (TMap, TVec, ..), which is mutable. The purpose of this is to gain some speedup while still working with Persistents. The typical workflow is as follows:
 
@@ -31,8 +31,8 @@ The hash code is consistent with the equality operator.
      
       // Persistency:
       
-      final map1 = new PersistentMap.fromMap({"a":1, "b":2});
-      final map2 = new PersistentMap.fromMap({"b":3, "c":4});
+      PMap map1 = new PMap.from({"a":1, "b":2});
+      PMap map2 = new PMap.from({"b":3, "c":4});
       
       print(map1["a"]); // 1
       print(map1.lookup("b")); // 2
