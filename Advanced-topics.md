@@ -1,39 +1,17 @@
-## Design
+## working with Transients
 
-In the following part, `Structure` stands for any of `Map`, `Set`, `Vector`.
+Persistent data structure can 'unfreeze' into *Transient* structure (TMap, TVec, ..), which is mutable. The purpose of this is to gain some speedup while still working with Persistents. The typical workflow is as follows:
 
-### Interface
+    1. TMap trans = pers.asTransient(); 
+    2. do a lot of mutations on trans. 
+    3. Persistent result = trans.asPersistent(); 
 
-There are several interfaces for each `Structure`:
-`PersistentStructure` and `TransientStructure` that both
-implement `ReadStructure`.
-
-#### `ReadStructure`
-
-Declares the common, read-only interface.
-
-#### `PersistentStructure`
-
-Declares methods for creating mutated copies that has form
-of `PersistentStructure someMethod(...)`.
-
-Moreover, some mass operations are provided.
-(For example, `union`, `intersection`)
-
-#### `TransientStructure`
-*Transient* data structure is a mutable structure, that can be effectively
-converted to/from the persistent data structure. The purpose of this is to gain some speedup while
-still working with Persistents. The typical worflow is as follows:
-
-    var trans = pers.asTransient(); // this conversion is O(1), i.e. really fast
-    // do a lot of mutations on trans
-    // methods named 'void doSomething' are used for such mutating
-    Persistent result = trans.asPersistent(); // also O(1), also fast
-    // once .asPersistent was called, you cannot modify transient anymore. 
-    // If you try doing it, you'll get an exception
-
-The other possibility (to achieve the same goal) is to use a
-`PersistentStructure.withTransient(modifier)`.
+There are several notable things here:
+- When working with transients, methods like `assoc` or `delete` are no longer there. Instead of these, use methods such as `doAssoc`, `doDelete`, etc. These methods return void and mutate the structure inplace. 
+- once `.asPersistent` is called, you cannot modify transient anymore. If you try doing it, you'll get an exception. 
+- conversion Persistent -> Transient and vice-versa is O(1), which means fast, in this case, really fast.
+- everything is safe, i.e. basic contract 'there is no way, how to modify Persistent data structure' still holds
+- since there is some repeating pattern in steps 1-3, `PersistentStructure.withTransient(modifier)` helper method exists.
 
 ### Equality and hash
 
